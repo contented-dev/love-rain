@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>爱心雨</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            width: 100vw;
+            height: 100vh;
+            background: #fdf2f8;
+            overflow: hidden;
+            position: relative;
+        }
+        .heart {
+            position: absolute;
+            pointer-events: none;
+            animation: fall 3s linear forwards;
+        }
+        @keyframes fall {
+            0% {
+                transform: translateY(-10vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(110vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+        /* 中间文字 */
+        .love-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 28px;
+            color: #ff5d8f;
+            font-family: "Microsoft YaHei", sans-serif;
+            text-align: center;
+            pointer-events: none;
+            z-index: 10;
+        }
+    </style>
+</head>
+<body>
+    <!-- 中间表白文字 -->
+    <div class="love-text">亲爱的张小姐我想你了 ❤️</div>
+
+<script>
+function createHeart() {
+    const heart = document.createElement('div');
+    const size = Math.random() * 20 + 10;
+    const left = Math.random() * 100;
+    const colors = ['#ff8fab', '#ff5d8f', '#ffc2d1', '#f72585', '#ffb3c1'];
+    const color = colors[Math.floor(Math.random() * colors.length)];
+
+    heart.innerHTML = `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="${color}">
+        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+    </svg>`;
+
+    heart.className = 'heart';
+    heart.style.left = left + 'vw';
+    heart.style.width = size + 'px';
+    heart.style.height = size + 'px';
+
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 3000);
+}
+
+setInterval(createHeart, 40);
+</script>
+</body>
+</html>
